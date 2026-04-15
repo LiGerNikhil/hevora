@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Find answers to frequently asked questions about Hevora's products, pricing, and support.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 50vh; padding: 140px 0 60px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">FAQ</span>
+        <h1 class="hero-title reveal stagger-1">
+            Frequently Asked <span class="text-gradient">Questions</span>
+        </h1>
+        <p class="hero-subtitle reveal stagger-2">
+            Everything you need to know about our products and services.
+        </p>
+    </div>
+</section>
+
+<!-- FAQ Content -->
+<section class="section features" style="padding-top: 0;">
+    <div class="container">
+        {% if faqs %}
+            {% regroup faqs by category as category_list %}
+            
+            {% for category in category_list %}
+            <div class="reveal" style="margin-bottom: 64px;">
+                {% if category.grouper %}
+                <h2 style="font-size: 28px; margin-bottom: 32px; text-align: center;">{{ category.grouper }}</h2>
+                {% endif %}
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    {% for faq in category.list %}
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden; transition: all 0.3s ease;"
+                         onmouseover="this.style.borderColor='var(--border-color)'" 
+                         onmouseout="this.style.borderColor='var(--border-subtle)'">
+                        <details style="cursor: pointer;">
+                            <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; transition: color 0.3s ease;" 
+                                     onmouseover="this.style.color='var(--primary)'" 
+                                     onmouseout="this.style.color=''">
+                                {{ faq.question }}
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s ease;">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </summary>
+                            <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                                {{ faq.answer }}
+                            </div>
+                        </details>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <!-- Default FAQs -->
+        <div class="reveal">
+            <h2 style="font-size: 28px; margin-bottom: 32px; text-align: center;">General</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden;">
+                    <details style="cursor: pointer;">
+                        <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            What is Hevora?
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </summary>
+                        <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                            Hevora is an enterprise technology platform that provides AI-powered solutions, cloud infrastructure, and advanced analytics tools to help businesses accelerate their digital transformation.
+                        </div>
+                    </details>
+                </div>
+                
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden;">
+                    <details style="cursor: pointer;">
+                        <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            How do I get started?
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </summary>
+                        <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                            Getting started is easy! Simply contact our sales team for a demo or sign up for a free trial. Our onboarding team will guide you through the setup process.
+                        </div>
+                    </details>
+                </div>
+                
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden;">
+                    <details style="cursor: pointer;">
+                        <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            What support options are available?
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </summary>
+                        <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                            We offer 24/7 support through multiple channels including email, phone, and live chat. Enterprise customers also receive a dedicated account manager.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reveal stagger-1" style="margin-top: 64px;">
+            <h2 style="font-size: 28px; margin-bottom: 32px; text-align: center;">Pricing</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden;">
+                    <details style="cursor: pointer;">
+                        <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            How is pricing structured?
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </summary>
+                        <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                            Our pricing is based on usage and the specific products you need. We offer flexible plans that scale with your business. Contact our sales team for a custom quote.
+                        </div>
+                    </details>
+                </div>
+                
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden;">
+                    <details style="cursor: pointer;">
+                        <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            Is there a free trial?
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </summary>
+                        <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                            Yes! We offer a 14-day free trial with full access to all features. No credit card required to start.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Still Have Questions?</h2>
+            <p class="cta-subtitle">Our team is here to help. Reach out and we'll get back to you within 24 hours.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large">Contact Us</a>
+                <a href="{% url 'products' %}" class="btn btn-outline-white btn-large">View Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

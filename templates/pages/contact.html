@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Get in touch with Hevora's sales, support, or partnership teams. We're here to help.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 40vh; padding: 120px 0 50px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">Contact</span>
+        <h1 class="hero-title reveal stagger-1">
+            Let's <span class="text-gradient">Connect</span>
+        </h1>
+        <p class="hero-subtitle reveal stagger-2">
+            Have a question or want to learn more? We'd love to hear from you.
+        </p>
+    </div>
+</section>
+
+<!-- WhatsApp Chat Button -->
+<a href="https://wa.me/919636316046?text=Hi%20Hevora%2C%20I'm%20interested%20in%20your%20services" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.065 2.876c1.396 2.393 3.003 3.388 4.224 4.064.223.122.447.185.67.185.527 0 1.04-.273 1.2-.521.16-.248.351-.646.351-1.04 0-.173-.099-.347-.297-.496z"/>
+        <path d="M20.52 3.449C18.24 1.241 15.22 0 12 0 8.79 0 5.76 1.241 3.48 3.449 1.201 5.657-.04 8.528.01 11.511c.06 2.983 1.28 5.785 3.45 7.892.05.048.1.095.15.141-1.26 3.713.07 5.46.07 5.46s1.75-1.33 5.46-1.33c1.26 0 2.52.33 3.78.99 2.17 2.107 4.39 3.348 7.11 3.408 2.98.06 5.85-1.191 8.13-3.399 2.28-2.208 3.52-5.079 3.46-8.062-.06-2.983-1.28-5.785-3.45-7.892z"/>
+    </svg>
+</a>"
+
+<!-- Contact Section -->
+<section class="section" style="padding: 40px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 800px; margin: 0 auto;">
+            <!-- Contact Info -->
+            <div class="reveal">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 28px; margin-bottom: 16px;">Get in Touch</h2>
+                    <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto;">Our team is ready to answer your questions and help you find the right solutions for your business.</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 40px;">
+                    <div class="contact-card" style="background: var(--bg-card); padding: 24px; border-radius: 16px; border: 1px solid var(--border-subtle); text-align: center;">
+                        <div style="width: 48px; height: 48px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--text-primary);">Email</h4>
+                        <div style="color: var(--text-secondary); font-size: 14px;">
+                            <a href="mailto:hello@hevora.tech" style="color: var(--primary); text-decoration: none;">hello@hevora.tech</a><br>
+                            <a href="mailto:sales@hevora.tech" style="color: var(--primary); text-decoration: none;">sales@hevora.tech</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card" style="background: var(--bg-card); padding: 24px; border-radius: 16px; border: 1px solid var(--border-subtle); text-align: center;">
+                        <div style="width: 48px; height: 48px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--text-primary);">Phone</h4>
+                        <div style="color: var(--text-secondary); font-size: 14px;">
+                            <a href="tel:+919636316046" style="color: var(--primary); text-decoration: none;">+91 96363 16046</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card" style="background: var(--bg-card); padding: 24px; border-radius: 16px; border: 1px solid var(--border-subtle); text-align: center;">
+                        <div style="width: 48px; height: 48px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--text-primary);">Office</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">A-45, Sector-2<br>Noida, Uttar Pradesh 201301</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="reveal">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <h2 style="font-size: 24px; margin-bottom: 8px;">Send us a Message</h2>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Fill out the form below and we'll get back to you soon.</p>
+                </div>
+                <form method="post" action="{% url 'contact' %}" style="background: var(--bg-card); padding: 32px 24px; border-radius: 20px; border: 1px solid var(--border-subtle);">
+                    {% csrf_token %}
+                    
+                    {% if messages %}
+                    <div style="margin-bottom: 24px;">
+                        {% for message in messages %}
+                        <div style="padding: 16px; border-radius: 12px; {% if message.tags == 'success' %}background: rgba(52, 199, 89, 0.1); color: var(--success);{% else %}background: rgba(255, 59, 48, 0.1); color: var(--danger);{% endif %}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div>
+                            <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px;">Name</label>
+                            <input type="text" name="name" required style="width: 100%; padding: 12px 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 14px; transition: all 0.3s ease;"
+                                onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border-subtle)'">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px;">Email</label>
+                            <input type="email" name="email" required style="width: 100%; padding: 12px 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 14px; transition: all 0.3s ease;"
+                                onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border-subtle)'">
+                        </div>
+                    
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px;">Subject</label>
+                        <input type="text" name="subject" required style="width: 100%; padding: 12px 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 14px; transition: all 0.3s ease;"
+                            onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border-subtle)'">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px;">Message</label>
+                        <textarea name="message" rows="4" required style="width: 100%; padding: 12px 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 14px; resize: vertical; transition: all 0.3s ease;"
+                            onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border-subtle)'"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+{% if faqs %}
+<section class="section features">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+        </div>
+        
+        <div style="max-width: 800px; margin: 0 auto;">
+            {% for faq in faqs %}
+            <div class="faq-item reveal {% if forloop.counter > 1 %}stagger-{% cycle '1' '2' %}{% endif %}" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 16px; overflow: hidden;">
+                <details style="cursor: pointer;">
+                    <summary style="padding: 24px; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; transition: color 0.3s ease;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color=''">
+                        {{ faq.question }}
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s ease;">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </summary>
+                    <div style="padding: 0 24px 24px; color: var(--text-secondary); line-height: 1.7;">
+                        {{ faq.answer }}
+                    </div>
+                </details>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="reveal" style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'faq' %}" class="btn btn-secondary">View All FAQs</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Newsletter Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Stay Updated</h2>
+            <p class="cta-subtitle">Subscribe to our newsletter for the latest updates and insights.</p>
+            <form id="newsletter-form" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; max-width: 500px; margin: 0 auto;">
+                {% csrf_token %}
+                <input type="email" name="email" placeholder="Enter your email" required style="flex: 1; min-width: 250px; padding: 16px 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 980px; color: white; font-size: 15px;">
+                <button type="submit" class="btn btn-white">Subscribe</button>
+            </form>
+            <p id="newsletter-message" style="margin-top: 16px; font-size: 14px; opacity: 0; transition: opacity 0.3s ease;"></p>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('newsletter-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const messageEl = document.getElementById('newsletter-message');
+    
+    try {
+        const response = await fetch('{% url "newsletter_subscribe" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+        
+        const data = await response.json();
+        messageEl.textContent = data.message;
+        messageEl.style.opacity = '1';
+        messageEl.style.color = data.success ? 'rgba(255,255,255,0.8)' : '#ff3b30';
+        
+        if (data.success) {
+            form.reset();
+        }
+        
+        setTimeout(() => {
+            messageEl.style.opacity = '0';
+        }, 5000);
+        
+    } catch (error) {
+        messageEl.textContent = 'Something went wrong. Please try again.';
+        messageEl.style.opacity = '1';
+        messageEl.style.color = '#ff3b30';
+    }
+});
+</script>
+{% endblock %}

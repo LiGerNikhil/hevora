@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Flutter Development - Hevora.tech{% endblock %}
+{% block meta_description %}Cross-platform mobile apps with Flutter. Single codebase for iOS, Android, Web, and Desktop. Beautiful UIs with native performance.{% endblock %}
+
+{% block extra_css %}
+<style>
+.flutter-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0c4a6e 0%, #075985 50%, #0369a1 100%);
+}
+
+.flutter-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 30% 70%, rgba(56, 189, 248, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(14, 165, 233, 0.15) 0%, transparent 50%);
+}
+
+.devices-mockup {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: -20px;
+    align-items: flex-end;
+}
+
+.device {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 24px;
+    padding: 8px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.device.phone { width: 160px; height: 320px; }
+.device.tablet { width: 280px; height: 380px; margin-left: -40px; }
+.device.desktop { width: 400px; height: 280px; margin-left: -60px; }
+
+.device-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #38bdf8, #0ea5e9);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flutter-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.benefit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-8px);
+}
+
+.benefit-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+.benefit-icon svg {
+    width: 36px;
+    height: 36px;
+    color: white;
+}
+
+.code-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.code-box {
+    background: #0f172a;
+    border-radius: 16px;
+    padding: 24px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #eab308; }
+.dot.green { background: #22c55e; }
+
+@media (max-width: 1024px) {
+    .devices-mockup { display: none; }
+    .flutter-benefits { grid-template-columns: repeat(2, 1fr); }
+    .code-comparison { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .flutter-benefits { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="flutter-hero">
+    <div class="devices-mockup">
+        <div class="device phone"><div class="device-screen">📱</div></div>
+        <div class="device tablet"><div class="device-screen">📱</div></div>
+        <div class="device desktop"><div class="device-screen">💻</div></div>
+    </div>
+    
+    <div class="service-content">
+        <span class="seo-tag reveal" style="background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+            One Codebase, All Platforms
+        </span>
+        <h1 class="service-title reveal stagger-1" style="background: linear-gradient(135deg, #fff 0%, #38bdf8 100%); -webkit-background-clip: text;">Flutter Development</h1>
+        <p class="service-description reveal stagger-2">
+            Build beautiful, fast apps for mobile, web, and desktop from a single codebase. 
+            Flutter's hot reload and rich widgets accelerate development while delivering native performance.
+        </p>
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large" style="background: linear-gradient(135deg, #38bdf8, #0ea5e9); border: none;">Build with Flutter</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Why Flutter</span>
+            <h2 class="section-title">Build Better, <span style="background: linear-gradient(135deg, #38bdf8, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Faster</span></h2>
+        </div>
+        
+        <div class="flutter-benefits">
+            <div class="benefit-card reveal">
+                <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Native Performance</h3>
+                <p style="color: var(--text-secondary);">60fps animations and direct compilation to native ARM code</p>
+            </div>
+            <div class="benefit-card reveal stagger-1">
+                <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Fast Development</h3>
+                <p style="color: var(--text-secondary);">Hot reload for instant code changes and rapid iteration</p>
+            </div>
+            <div class="benefit-card reveal stagger-2">
+                <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Single Codebase</h3>
+                <p style="color: var(--text-secondary);">iOS, Android, Web, and Desktop from one Dart codebase</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Code Comparison</span>
+            <h2 class="section-title">Less Code, <span style="background: linear-gradient(135deg, #38bdf8, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">More Results</span></h2>
+        </div>
+        
+        <div class="code-comparison reveal">
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span>Native iOS + Android (2 codebases)</span>
+                </div>
+                <pre style="color: #94a3b8;">// iOS (Swift)
+class ViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let label = UILabel()
+        label.text = "Hello"
+        // ... 50 more lines
+    }
+}
+
+// Android (Kotlin)
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(...) {
+        val label = TextView(this)
+        label.text = "Hello"
+        // ... 50 more lines
+    }
+}</pre>
+            </div>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span>Flutter (1 codebase)</span>
+                </div>
+                <pre style="color: #38bdf8;">// Flutter (Dart)
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(child: Text('Hello')),
+      ),
+    );
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 20px;">Ready to Flutter?</h2>
+            <a href="{% url 'contact' %}" class="btn btn-white btn-large">Start Your Project</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

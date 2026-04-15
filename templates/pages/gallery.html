@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Explore our gallery showcasing Hevora's products, technology, and team in action.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 50vh; padding: 140px 0 60px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">Gallery</span>
+        <h1 class="hero-title reveal stagger-1">
+            Visual <span class="text-gradient">Showcase</span>
+        </h1>
+        <p class="hero-subtitle reveal stagger-2">
+            A glimpse into our technology, products, and the team behind the innovation.
+        </p>
+    </div>
+</section>
+
+<!-- Gallery Grid -->
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        {% if images %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;">
+            {% for image in images %}
+            <div class="reveal {% if forloop.counter > 1 %}stagger-{% cycle '1' '2' '3' %}{% endif %}" 
+                 style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer;"
+                 onmouseover="this.querySelector('.gallery-overlay').style.opacity='1'" 
+                 onmouseout="this.querySelector('.gallery-overlay').style.opacity='0'">
+                {% if image.image %}
+                <img src="{{ image.image.url }}" alt="{{ image.title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                {% endif %}
+                <div class="gallery-overlay" style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%); opacity: 0; transition: opacity 0.3s ease; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;">
+                    {% if image.category %}
+                    <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 8px;">{{ image.category }}</span>
+                    {% endif %}
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">{{ image.title }}</h3>
+                    {% if image.description %}
+                    <p style="font-size: 14px; color: var(--text-secondary);">{{ image.description|truncatewords:15 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Default Gallery -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;">
+            <div class="reveal" style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; padding: 40px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="margin: 0 auto 16px;">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M9 9h6v6H9z"/>
+                    </svg>
+                    <h3 style="color: white;">AI Technology</h3>
+                </div>
+            </div>
+            <div class="reveal stagger-1" style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, #5e5ce6 0%, #bf5af2 100%); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; padding: 40px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="margin: 0 auto 16px;">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <h3 style="color: white;">Security Suite</h3>
+                </div>
+            </div>
+            <div class="reveal stagger-2" style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, #bf5af2 0%, #ff375f 100%); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; padding: 40px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="margin: 0 auto 16px;">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                    <h3 style="color: white;">Global Network</h3>
+                </div>
+            </div>
+            <div class="reveal" style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, #30d158 0%, #30b0c7 100%); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; padding: 40px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="margin: 0 auto 16px;">
+                        <path d="M12 20V10M18 20V4M6 20v-4"/>
+                    </svg>
+                    <h3 style="color: white;">Analytics Dashboard</h3>
+                </div>
+            </div>
+            <div class="reveal stagger-1" style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, #ff9500 0%, #ff375f 100%); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; padding: 40px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="margin: 0 auto 16px;">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <h3 style="color: white;">Lightning Fast</h3>
+                </div>
+            </div>
+            <div class="reveal stagger-2" style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; padding: 40px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="margin: 0 auto 16px;">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                    </svg>
+                    <h3 style="color: white;">Team Collaboration</h3>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Want to Learn More?</h2>
+            <p class="cta-subtitle">See our products in action with a personalized demo.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large">Schedule a Demo</a>
+                <a href="{% url 'products' %}" class="btn btn-outline-white btn-large">View Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

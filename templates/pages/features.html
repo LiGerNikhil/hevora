@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Discover the powerful features that make Hevora the choice of leading enterprises worldwide.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 60vh; padding: 140px 0 80px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">Features</span>
+        <h1 class="hero-title reveal stagger-1">
+            Powerful <span class="text-gradient">Features</span>
+        </h1>
+        <p class="hero-subtitle reveal stagger-2">
+            Everything you need to build, deploy, and scale modern applications.
+        </p>
+    </div>
+</section>
+
+<!-- All Features -->
+<section class="section features" style="padding-top: 40px;">
+    <div class="container">
+        <div class="features-grid">
+            {% for feature in features %}
+            <div class="feature-card card-3d reveal {% if not forloop.first %}stagger-{% cycle '1' '2' '3' '4' '5' '6' %}{% endif %}">
+                <div class="feature-icon">
+                    {% if feature.icon == 'cpu' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M9 9h6v6H9z"/>
+                    </svg>
+                    {% elif feature.icon == 'shield' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    {% elif feature.icon == 'zap' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    {% else %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    {% endif %}
+                </div>
+                <h3 class="feature-title">{{ feature.title }}</h3>
+                <p class="feature-description">{{ feature.description }}</p>
+                {% if feature.product %}
+                <a href="{% url 'product_detail' feature.product.slug %}" class="nav-link" style="margin-top: 16px; display: inline-block;">
+                    View Product &rarr;
+                </a>
+                {% endif %}
+            </div>
+            {% empty %}
+            <!-- Default Features -->
+            <div class="feature-card card-3d reveal">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M9 9h6v6H9z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Auto-Scaling Infrastructure</h3>
+                <p class="feature-description">Automatically scale your applications based on demand with zero configuration required.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Advanced Encryption</h3>
+                <p class="feature-description">End-to-end encryption for all data at rest and in transit with AES-256 standards.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Real-time Monitoring</h3>
+                <p class="feature-description">Comprehensive dashboards and alerts to keep your systems running smoothly.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-3">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Multi-Region Deployment</h3>
+                <p class="feature-description">Deploy to 50+ regions worldwide with automatic failover and load balancing.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-4">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20V10M18 20V4M6 20v-4"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Advanced Analytics</h3>
+                <p class="feature-description">Deep insights into application performance, user behavior, and business metrics.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-5">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Team Collaboration</h3>
+                <p class="feature-description">Built-in tools for teams to collaborate on projects with role-based access control.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Product Features Section -->
+{% if products %}
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">By Product</span>
+            <h2 class="section-title">Feature <span class="text-gradient">Breakdown</span></h2>
+        </div>
+        
+        {% for product in products %}
+        <div class="product-section reveal" style="margin-bottom: 80px;">
+            <h3 style="font-size: 32px; margin-bottom: 32px; text-align: center;">{{ product.name }}</h3>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                {% for feature in product.features.all %}
+                <div class="feature-card">
+                    <h4 style="font-size: 18px; margin-bottom: 12px;">{{ feature.title }}</h4>
+                    <p class="feature-description" style="font-size: 14px;">{{ feature.description|truncatewords:15 }}</p>
+                </div>
+                {% empty %}
+                <p class="text-secondary" style="text-align: center;">No features listed for this product yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Ready to Get Started?</h2>
+            <p class="cta-subtitle">Experience the full power of Hevora's features today.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large">Start Free Trial</a>
+                <a href="{% url 'products' %}" class="btn btn-outline-white btn-large">View Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

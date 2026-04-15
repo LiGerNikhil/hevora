@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mobile App Development - Hevora.tech{% endblock %}
+{% block meta_description %}Native iOS & Android app development, cross-platform solutions with Flutter and React Native. Enterprise mobile applications with stunning UX.{% endblock %}
+
+{% block extra_css %}
+<style>
+.app-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a0f2e 0%, #2d1b69 50%, #0f3460 100%);
+}
+
+.app-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 30% 70%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+}
+
+.phone-mockup {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    width: 280px;
+    height: 560px;
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.5), 0 0 0 2px rgba(139, 92, 246, 0.3);
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #8b5cf6, #3b82f6);
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.platform-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.platform-tab {
+    padding: 16px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.platform-tab.active {
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    border-color: transparent;
+    color: white;
+}
+
+.features-check {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feature-check-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+}
+
+.check-circle {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.check-circle svg {
+    width: 18px;
+    height: 18px;
+    color: white;
+}
+
+.app-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.app-card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.4s ease;
+}
+
+.app-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(139, 92, 246, 0.2);
+}
+
+.app-preview {
+    height: 200px;
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+}
+
+@media (max-width: 1024px) {
+    .phone-mockup { display: none; }
+    .app-showcase { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .platform-tabs { flex-wrap: wrap; }
+    .app-showcase { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="app-hero">
+    <div class="phone-mockup">
+        <div class="phone-screen">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="white"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+        </div>
+    </div>
+    
+    <div class="service-content">
+        <span class="seo-tag reveal" style="background: rgba(139, 92, 246, 0.2); border-color: rgba(139, 92, 246, 0.3); color: #8b5cf6;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+            Native & Cross-Platform
+        </span>
+        <h1 class="service-title reveal stagger-1" style="background: linear-gradient(135deg, #fff 0%, #8b5cf6 100%); -webkit-background-clip: text;">App Development</h1>
+        <p class="service-description reveal stagger-2">
+            Stunning mobile experiences for iOS and Android. From concept to App Store, 
+            we build apps that users love and businesses rely on.
+        </p>
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large" style="background: linear-gradient(135deg, #8b5cf6, #3b82f6); border: none;">Build Your App</a>
+            <a href="#apps" class="btn btn-secondary btn-large">See Examples</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Platforms</span>
+            <h2 class="section-title">Choose Your <span style="background: linear-gradient(135deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Platform</span></h2>
+        </div>
+        
+        <div class="platform-tabs reveal">
+            <div class="platform-tab active">iOS Native</div>
+            <div class="platform-tab">Android Native</div>
+            <div class="platform-tab">Flutter</div>
+            <div class="platform-tab">React Native</div>
+        </div>
+        
+        <div class="app-showcase" id="apps">
+            <div class="app-card reveal">
+                <div class="app-preview">📱</div>
+                <div style="padding: 24px;">
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">E-commerce App</h3>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Full-featured shopping with AR try-on</p>
+                </div>
+            </div>
+            <div class="app-card reveal stagger-1">
+                <div class="app-preview">💬</div>
+                <div style="padding: 24px;">
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">Social Platform</h3>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Real-time messaging & video calls</p>
+                </div>
+            </div>
+            <div class="app-card reveal stagger-2">
+                <div class="app-preview">🏥</div>
+                <div style="padding: 24px;">
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">Healthcare App</h3>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Telemedicine & appointment booking</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Everything You <span style="background: linear-gradient(135deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Need</span></h2>
+        </div>
+        
+        <div class="features-check">
+            <div class="feature-check-item reveal">
+                <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 4px;">Push Notifications</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Engage users with personalized messages</p>
+                </div>
+            </div>
+            <div class="feature-check-item reveal stagger-1">
+                <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 4px;">Offline Support</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Work without internet connection</p>
+                </div>
+            </div>
+            <div class="feature-check-item reveal stagger-2">
+                <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 4px;">Biometric Auth</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Face ID & fingerprint security</p>
+                </div>
+            </div>
+            <div class="feature-check-item reveal stagger-3">
+                <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 4px;">Analytics & Crashlytics</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Monitor performance and stability</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 20px;">Ready to Go Mobile?</h2>
+            <p style="font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 40px;">From idea to App Store in 8-12 weeks.</p>
+            <a href="{% url 'contact' %}" class="btn btn-white btn-large">Start Development</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

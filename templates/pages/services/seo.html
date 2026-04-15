@@ -1,0 +1,485 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SEO Optimization Services - Hevora.tech{% endblock %}
+{% block meta_description %}Dominate search rankings with Hevora's comprehensive SEO services. Technical SEO, content optimization, link building, local SEO, and enterprise solutions.{% endblock %}
+{% block meta_keywords %}SEO, search engine optimization, technical SEO, local SEO, link building, content optimization, SEO audit, keyword research, rank tracking{% endblock %}
+
+{% block extra_css %}
+<style>
+.seo-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+}
+
+.seo-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 30% 70%, rgba(65, 90, 119, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(0, 113, 227, 0.15) 0%, transparent 50%);
+}
+
+.seo-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 450px;
+    height: 450px;
+    opacity: 0.5;
+}
+
+.seo-visual svg {
+    width: 100%;
+    height: 100%;
+    animation: pulse-seo 4s ease-in-out infinite;
+}
+
+@keyframes pulse-seo {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+.seo-content {
+    position: relative;
+    z-index: 10;
+    max-width: 650px;
+    padding: 0 48px;
+}
+
+.seo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(65, 90, 119, 0.3);
+    border: 1px solid rgba(65, 90, 119, 0.5);
+    border-radius: 100px;
+    font-size: 13px;
+    color: #778da9;
+    margin-bottom: 24px;
+}
+
+.seo-title {
+    font-size: clamp(48px, 6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 0%, #778da9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* SEO Pillars */
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.pillar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pillar-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #415a77, #778da9);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(65, 90, 119, 0.5);
+}
+
+.pillar-card:hover::after {
+    transform: scaleX(1);
+}
+
+.pillar-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(65, 90, 119, 0.2), rgba(119, 141, 169, 0.1));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.pillar-icon svg {
+    width: 32px;
+    height: 32px;
+    color: #778da9;
+}
+
+/* Audit Section */
+.audit-section {
+    background: var(--bg-secondary);
+}
+
+.audit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.audit-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.audit-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s ease;
+}
+
+.audit-item:hover {
+    border-color: #415a77;
+    transform: translateX(8px);
+}
+
+.audit-check {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #415a77, #778da9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.audit-check svg {
+    width: 16px;
+    height: 16px;
+    color: white;
+}
+
+/* Rank Tracking */
+.rank-demo {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid var(--border-subtle);
+}
+
+.rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.rank-item:last-child {
+    border-bottom: none;
+}
+
+.rank-keyword {
+    font-weight: 500;
+}
+
+.rank-position {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.rank-up {
+    color: #30d158;
+}
+
+/* Packages */
+.seo-packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.seo-package {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 40px 32px;
+    position: relative;
+}
+
+.seo-package.featured {
+    border-color: #415a77;
+    box-shadow: 0 20px 60px rgba(65, 90, 119, 0.2);
+}
+
+.seo-package.featured::before {
+    content: 'Recommended';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #415a77, #778da9);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    .audit-grid { grid-template-columns: 1fr; }
+    .seo-packages { grid-template-columns: 1fr; }
+    .seo-visual { display: none; }
+}
+
+@media (max-width: 768px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+    .seo-content { padding: 0 24px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="seo-hero">
+    <div class="seo-visual">
+        <svg viewBox="0 0 400 400" fill="none">
+            <defs>
+                <linearGradient id="seoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#415a77;stop-opacity:0.8" />
+                    <stop offset="100%" style="stop-color:#778da9;stop-opacity:0.4" />
+                </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="180" stroke="url(#seoGrad)" stroke-width="1" fill="none" opacity="0.3"/>
+            <circle cx="200" cy="200" r="140" stroke="url(#seoGrad)" stroke-width="2" fill="none" opacity="0.5"/>
+            <circle cx="200" cy="200" r="100" stroke="url(#seoGrad)" stroke-width="3" fill="none" opacity="0.7"/>
+            <path d="M100 200 L160 140 L220 180 L300 100" stroke="url(#seoGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="160" cy="140" r="8" fill="#415a77"/>
+            <circle cx="220" cy="180" r="8" fill="#415a77"/>
+            <circle cx="300" cy="100" r="12" fill="#778da9"/>
+            <text x="200" y="320" text-anchor="middle" fill="#778da9" font-size="24" font-weight="bold">#1</text>
+        </svg>
+    </div>
+    
+    <div class="seo-content">
+        <span class="seo-tag reveal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Data-Driven Approach
+        </span>
+        <h1 class="seo-title reveal stagger-1">SEO That Ranks</h1>
+        <p class="service-description reveal stagger-2">
+            Technical excellence meets strategic content. We optimize every aspect of your website 
+            to dominate search rankings and drive qualified organic traffic that converts.
+        </p>
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large">Free SEO Audit</a>
+            <a href="#pillars" class="btn btn-secondary btn-large">Our Approach</a>
+        </div>
+    </div>
+</section>
+
+<!-- SEO Pillars -->
+<section id="pillars" class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Core Pillars</span>
+            <h2 class="section-title">Complete SEO <span style="background: linear-gradient(135deg, #415a77, #778da9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Ecosystem</span></h2>
+            <p class="section-subtitle">Four interconnected strategies working together for maximum visibility.</p>
+        </div>
+        
+        <div class="pillars-grid">
+            <div class="pillar-card reveal">
+                <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Technical SEO</h3>
+                <p style="font-size: 14px; color: var(--text-secondary);">Site architecture, speed optimization, Core Web Vitals, schema markup, and crawl efficiency.</p>
+            </div>
+            
+            <div class="pillar-card reveal stagger-1">
+                <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Content Strategy</h3>
+                <p style="font-size: 14px; color: var(--text-secondary);">Keyword research, topic clusters, content calendars, and search-intent optimization.</p>
+            </div>
+            
+            <div class="pillar-card reveal stagger-2">
+                <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Link Building</h3>
+                <p style="font-size: 14px; color: var(--text-secondary);">Authority backlinks, digital PR, guest posting, and competitive link analysis.</p>
+            </div>
+            
+            <div class="pillar-card reveal stagger-3">
+                <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3 style="font-size: 20px; margin-bottom: 12px;">Local SEO</h3>
+                <p style="font-size: 14px; color: var(--text-secondary);">Google Business Profile, local citations, review management, and map pack optimization.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Audit Section -->
+<section class="section audit-section">
+    <div class="container">
+        <div class="audit-grid">
+            <div class="reveal">
+                <span class="section-label">Free Audit</span>
+                <h2 style="font-size: 40px; margin: 20px 0;">What's Included in Your <span style="background: linear-gradient(135deg, #415a77, #778da9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">SEO Audit</span></h2>
+                <p style="color: var(--text-secondary); margin-bottom: 32px;">Comprehensive analysis of 200+ ranking factors.</p>
+                
+                <div class="audit-checklist">
+                    <div class="audit-item">
+                        <div class="audit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <span>Technical site health analysis</span>
+                    </div>
+                    <div class="audit-item">
+                        <div class="audit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <span>Competitor backlink analysis</span>
+                    </div>
+                    <div class="audit-item">
+                        <div class="audit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <span>Keyword opportunity mapping</span>
+                    </div>
+                    <div class="audit-item">
+                        <div class="audit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <span>Content gap analysis</span>
+                    </div>
+                    <div class="audit-item">
+                        <div class="audit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <span>Local SEO assessment</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal-right">
+                <div class="rank-demo">
+                    <h3 style="font-size: 20px; margin-bottom: 24px;">Rank Tracking Dashboard</h3>
+                    <div class="rank-item">
+                        <span class="rank-keyword">digital marketing agency</span>
+                        <span class="rank-position rank-up">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            #3
+                        </span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-keyword">seo services</span>
+                        <span class="rank-position rank-up">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            #1
+                        </span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-keyword">web development company</span>
+                        <span class="rank-position rank-up">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            #2
+                        </span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-keyword">app development services</span>
+                        <span class="rank-position rank-up">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            #5
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Packages -->
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Pricing</span>
+            <h2 class="section-title">SEO <span style="background: linear-gradient(135deg, #415a77, #778da9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Packages</span></h2>
+            <p class="section-subtitle">Scalable solutions for every business size.</p>
+        </div>
+        
+        <div class="seo-packages">
+            <div class="seo-package reveal">
+                <h3 style="font-size: 24px; margin-bottom: 8px;">Starter</h3>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">For small businesses</p>
+                <div class="pricing-price">$1,500<span>/month</span></div>
+                <ul style="list-style: none; margin: 24px 0;">
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">10 keywords</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">Technical audit</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">2 blog posts/month</li>
+                    <li style="padding: 8px 0;">Monthly report</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-secondary" style="width: 100%;">Get Started</a>
+            </div>
+            
+            <div class="seo-package featured reveal stagger-1">
+                <h3 style="font-size: 24px; margin-bottom: 8px;">Growth</h3>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">For growing companies</p>
+                <div class="pricing-price">$3,500<span>/month</span></div>
+                <ul style="list-style: none; margin: 24px 0;">
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">30 keywords</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">Content strategy</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">Link building</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">4 blog posts/month</li>
+                    <li style="padding: 8px 0;">Weekly reports</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #415a77, #778da9); border: none;">Get Started</a>
+            </div>
+            
+            <div class="seo-package reveal stagger-2">
+                <h3 style="font-size: 24px; margin-bottom: 8px;">Enterprise</h3>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">For large organizations</p>
+                <div class="pricing-price">Custom</div>
+                <ul style="list-style: none; margin: 24px 0;">
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">Unlimited keywords</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">Dedicated team</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">Full content studio</li>
+                    <li style="padding: 8px 0;">Priority support</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-secondary" style="width: 100%;">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background: linear-gradient(135deg, #415a77 0%, #778da9 100%);">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 20px;">Ready to Rank #1?</h2>
+            <p style="font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 40px;">Free SEO audit. Actionable insights. No strings attached.</p>
+            <a href="{% url 'contact' %}" class="btn btn-white btn-large">Claim Your Free Audit</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

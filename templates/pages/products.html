@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Explore Hevora's suite of enterprise technology products including AI platforms, cloud security, and analytics solutions.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 60vh; padding: 140px 0 80px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">Products</span>
+        <h1 class="hero-title reveal stagger-1">
+            Our <span class="text-gradient">Products</span>
+        </h1>
+        <p class="hero-subtitle reveal stagger-2">
+            Comprehensive solutions designed to accelerate your digital transformation.
+        </p>
+    </div>
+</section>
+
+<!-- Products Grid -->
+<section class="section products" style="padding-top: 40px;">
+    <div class="container">
+        <div class="products-showcase">
+            {% for product in products %}
+            <div class="product-card {% if product.is_large_card %}large{% endif %} reveal {% if not forloop.first %}stagger-{{ forloop.counter }}{% endif %}">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+                    {% endif %}
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    {% if product.badge %}
+                    <span class="product-badge badge-{{ product.badge_color }}">{{ product.badge }}</span>
+                    {% endif %}
+                    <h3 class="product-title">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description|truncatewords:25 }}</p>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-secondary" style="width: fit-content; margin-top: 24px;">Learn more</a>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default Products -->
+            <div class="product-card large reveal">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #0071e3 0%, #5e5ce6 50%, #bf5af2 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-primary">New</span>
+                    <h3 class="product-title">Hevora AI Platform</h3>
+                    <p class="product-description">Enterprise-grade artificial intelligence platform with pre-trained models, custom training pipelines, and seamless integration capabilities. Deploy AI solutions that learn and adapt to your business needs.</p>
+                </div>
+            </div>
+            <div class="product-card reveal stagger-1">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-success">Popular</span>
+                    <h3 class="product-title">Cloud Secure</h3>
+                    <p class="product-description">Zero-trust security architecture designed for modern cloud-native applications.</p>
+                </div>
+            </div>
+            <div class="product-card reveal stagger-2">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #1a1a3e 0%, #2d1b69 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-accent">Beta</span>
+                    <h3 class="product-title">Data Analytics Pro</h3>
+                    <p class="product-description">Transform raw data into actionable insights with advanced visualization.</p>
+                </div>
+            </div>
+            <div class="product-card reveal stagger-3">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-warning">Early Access</span>
+                    <h3 class="product-title">DevOps Suite</h3>
+                    <p class="product-description">Complete CI/CD pipeline automation with intelligent deployment strategies.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Need a Custom Solution?</h2>
+            <p class="cta-subtitle">Our team can build tailored solutions for your specific requirements.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large">Contact Sales</a>
+                <a href="{% url 'features' %}" class="btn btn-outline-white btn-large">View Features</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

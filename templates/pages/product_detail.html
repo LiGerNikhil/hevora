@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.description|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<!-- Product Hero -->
+<section class="hero" style="min-height: 70vh; padding: 140px 0 80px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content" style="max-width: 1100px;">
+        {% if product.badge %}
+        <span class="hero-badge reveal" style="display: inline-flex;">
+            <span class="hero-badge-dot"></span>
+            <span>{{ product.badge }}</span>
+        </span>
+        {% endif %}
+        
+        <h1 class="hero-title reveal stagger-1">
+            {{ product.name }}
+        </h1>
+        
+        <p class="hero-subtitle reveal stagger-2" style="max-width: 700px;">
+            {{ product.description }}
+        </p>
+        
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large btn-magnetic">Get Started</a>
+            <a href="{% url 'contact' %}" class="btn btn-secondary btn-large">Contact Sales</a>
+        </div>
+    </div>
+</section>
+
+<!-- Product Image -->
+{% if product.image %}
+<section style="padding: 40px 0;">
+    <div class="container">
+        <div class="reveal-scale" style="border-radius: 32px; overflow: hidden; border: 1px solid var(--border-subtle);">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; height: auto; display: block;">
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Product Features -->
+{% if product.features.all %}
+<section class="section features">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">What You <span class="text-gradient">Get</span></h2>
+        </div>
+        
+        <div class="features-grid">
+            {% for feature in product.features.all %}
+            <div class="feature-card card-3d reveal {% if forloop.counter > 1 %}stagger-{{ forloop.counter|add:"-1" }}{% endif %}">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">{{ feature.title }}</h3>
+                <p class="feature-description">{{ feature.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Specifications -->
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+            <div class="reveal">
+                <span class="section-label">Specifications</span>
+                <h2 style="font-size: 40px; margin: 16px 0 32px;">Built for <span class="text-gradient">Performance</span></h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                    <div>
+                        <h4 style="font-size: 32px; font-weight: 700; color: var(--primary);">99.99%</h4>
+                        <p style="color: var(--text-secondary);">Uptime SLA</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 32px; font-weight: 700; color: var(--primary);">&lt;50ms</h4>
+                        <p style="color: var(--text-secondary);">Response Time</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 32px; font-weight: 700; color: var(--primary);">256-bit</h4>
+                        <p style="color: var(--text-secondary);">Encryption</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 32px; font-weight: 700; color: var(--primary);">50+</h4>
+                        <p style="color: var(--text-secondary);">Global Regions</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reveal-right">
+                <div style="background: var(--bg-card); border-radius: 24px; padding: 40px; border: 1px solid var(--border-subtle);">
+                    <h3 style="margin-bottom: 24px;">Included in this package:</h3>
+                    <ul style="display: flex; flex-direction: column; gap: 16px;">
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            24/7 Premium Support
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Dedicated Account Manager
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Custom Integrations
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            API Access
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Compliance Certifications
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Products -->
+{% if related_products %}
+<section class="section features">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Related</span>
+            <h2 class="section-title">You May Also <span class="text-gradient">Like</span></h2>
+        </div>
+        
+        <div class="products-showcase" style="grid-template-columns: repeat(3, 1fr);">
+            {% for related in related_products %}
+            <div class="product-card reveal {% if forloop.counter > 1 %}stagger-{{ forloop.counter|add:"-1" }}{% endif %}">
+                <div class="product-image">
+                    {% if related.image %}
+                    <img src="{{ related.image.url }}" alt="{{ related.name }}">
+                    {% else %}
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+                    {% endif %}
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <h3 class="product-title">{{ related.name }}</h3>
+                    <p class="product-description">{{ related.short_description|default:related.description|truncatewords:15 }}</p>
+                    <a href="{% url 'product_detail' related.slug %}" class="btn btn-secondary" style="width: fit-content; margin-top: 16px;">Learn more</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Ready to Get Started?</h2>
+            <p class="cta-subtitle">Join thousands of companies using {{ product.name }} to power their success.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large">Start Free Trial</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-white btn-large">Schedule Demo</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

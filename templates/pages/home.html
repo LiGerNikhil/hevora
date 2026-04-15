@@ -1,0 +1,473 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Hevora.tech - Pioneering the future of technology with innovative AI solutions, cloud platforms, and enterprise software.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+        <div class="hero-grid"></div>
+    </div>
+    
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Now available for enterprises</span>
+        </div>
+        
+        <h1 class="hero-title">
+            The Future of<br><span class="text-gradient">Technology</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            Pioneering AI-powered solutions that transform industries and empower humanity to achieve the extraordinary.
+        </p>
+        
+        <div class="hero-actions">
+            <a href="{% url 'products' %}" class="btn btn-primary btn-large btn-magnetic">Explore Products</a>
+            <a href="{% url 'contact' %}" class="btn btn-secondary btn-large">Contact Sales</a>
+        </div>
+        
+        {% if stats %}
+        <div class="hero-stats">
+            {% for stat in stats %}
+            <div class="hero-stat">
+                <div class="hero-stat-value" data-counter="{{ stat.value|cut:'+'|cut:'%'|cut:'K'|cut:'M' }}" data-prefix="{{ stat.prefix }}" data-suffix="{{ stat.suffix }}">{{ stat.prefix }}{{ stat.value }}{{ stat.suffix }}</div>
+                <div class="hero-stat-label">{{ stat.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Services</span>
+            <h2 class="section-title">What We <span class="text-gradient">Offer</span></h2>
+            <p class="section-subtitle">Comprehensive digital solutions tailored to your business needs.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+            {% for category in service_categories %}
+            <a href="{% url 'service_category' category.slug %}" class="feature-card card-3d reveal stagger-{{ forloop.counter|add:'0' }}" style="text-decoration: none;">
+                <div class="feature-icon">
+                    {% if 'marketing' in category.slug %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9M12 20V10M12 20L3 11l9-9 9 9-9 9z"/>
+                    </svg>
+                    {% elif 'seo' in category.slug %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    {% elif 'ivr' in category.slug %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    {% elif 'web' in category.slug %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                    {% elif 'crm' in category.slug %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    {% elif 'flutter' in category.slug or 'cross' in category.slug or 'app' in category.slug %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                        <line x1="12" y1="18" x2="12" y2="18"/>
+                    </svg>
+                    {% else %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                        <polyline points="2 17 12 22 22 17"/>
+                        <polyline points="2 12 12 17 22 12"/>
+                    </svg>
+                    {% endif %}
+                </div>
+                <h3 class="feature-title">{{ category.name }}</h3>
+                <p class="feature-description">{{ category.description|truncatewords:15 }}</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            {% empty %}
+            <a href="{% url 'services' %}" class="feature-card card-3d reveal">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9M12 20V10M12 20L3 11l9-9 9 9-9 9z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Digital Marketing</h3>
+                <p class="feature-description">Strategic marketing campaigns that drive results across all digital channels.</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            <a href="{% url 'services' %}" class="feature-card card-3d reveal stagger-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">SEO Optimization</h3>
+                <p class="feature-description">Dominate search rankings with our comprehensive SEO strategies.</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            <a href="{% url 'services' %}" class="feature-card card-3d reveal stagger-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Web Development</h3>
+                <p class="feature-description">Custom websites and web applications built with cutting-edge technology.</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            <a href="{% url 'services' %}" class="feature-card card-3d reveal stagger-3">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                        <line x1="12" y1="18" x2="12" y2="18"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">App Development</h3>
+                <p class="feature-description">Native and cross-platform mobile applications for iOS and Android.</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            <a href="{% url 'services' %}" class="feature-card card-3d reveal stagger-4">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">CRM Development</h3>
+                <p class="feature-description">Custom CRM solutions tailored to your business workflows.</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            <a href="{% url 'services' %}" class="feature-card card-3d reveal stagger-5">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">IVR Solutions</h3>
+                <p class="feature-description">Intelligent voice response systems for seamless customer interactions.</p>
+                <span style="color: var(--primary); font-size: 14px; margin-top: 12px; display: inline-block;">Explore &rarr;</span>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <div class="reveal" style="text-align: center; margin-top: 48px;">
+            <a href="{% url 'services' %}" class="btn btn-primary btn-large">View All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section features">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Built for the <span class="text-gradient">Modern Era</span></h2>
+            <p class="section-subtitle">Cutting-edge technology designed to scale with your ambitions and deliver unprecedented performance.</p>
+        </div>
+        
+        <div class="features-grid">
+            {% for feature in features %}
+            <div class="feature-card card-3d reveal stagger-{{ forloop.counter }}">
+                <div class="feature-icon">
+                    {% if feature.icon == 'cpu' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M9 9h6v6H9z"/>
+                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
+                    </svg>
+                    {% elif feature.icon == 'shield' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    {% elif feature.icon == 'zap' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    {% elif feature.icon == 'globe' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    {% elif feature.icon == 'bar-chart' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20V10M18 20V4M6 20v-4"/>
+                    </svg>
+                    {% else %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    {% endif %}
+                </div>
+                <h3 class="feature-title">{{ feature.title }}</h3>
+                <p class="feature-description">{{ feature.description }}</p>
+            </div>
+            {% empty %}
+            <div class="feature-card card-3d reveal">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <path d="M9 9h6v6H9z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">AI-Powered Intelligence</h3>
+                <p class="feature-description">Leverage cutting-edge machine learning algorithms that adapt and evolve with your business needs.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Enterprise Security</h3>
+                <p class="feature-description">Bank-grade encryption and compliance certifications to keep your data safe and secure.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Lightning Fast</h3>
+                <p class="feature-description">Optimized infrastructure delivering sub-millisecond response times globally.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-3">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Global Scale</h3>
+                <p class="feature-description">Deploy across 50+ regions worldwide with automatic scaling and 99.99% uptime.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-4">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20V10M18 20V4M6 20v-4"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Real-time Analytics</h3>
+                <p class="feature-description">Gain actionable insights with comprehensive dashboards and predictive analytics.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-5">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">24/7 Support</h3>
+                <p class="feature-description">Expert support team available around the clock to help you succeed.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="section products">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Products</span>
+            <h2 class="section-title">Solutions for Every <span class="text-gradient">Challenge</span></h2>
+            <p class="section-subtitle">Discover our suite of products designed to transform your business operations.</p>
+        </div>
+        
+        <div class="products-showcase">
+            {% for product in featured_products %}
+            <div class="product-card {% if product.is_large_card %}large{% endif %} reveal">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+                    {% endif %}
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    {% if product.badge %}
+                    <span class="product-badge badge-{{ product.badge_color }}">{{ product.badge }}</span>
+                    {% endif %}
+                    <h3 class="product-title">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.short_description|default:product.description|truncatewords:20 }}</p>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-secondary" style="width: fit-content; margin-top: 20px;">Learn more</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="product-card large reveal">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-primary">New</span>
+                    <h3 class="product-title">Hevora AI Platform</h3>
+                    <p class="product-description">Enterprise-grade AI infrastructure with pre-trained models and custom training capabilities.</p>
+                    <a href="{% url 'products' %}" class="btn btn-secondary" style="width: fit-content; margin-top: 20px;">Learn more</a>
+                </div>
+            </div>
+            <div class="product-card reveal stagger-1">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-success">Popular</span>
+                    <h3 class="product-title">Cloud Secure</h3>
+                    <p class="product-description">Zero-trust security architecture for modern cloud-native applications.</p>
+                    <a href="{% url 'products' %}" class="btn btn-secondary" style="width: fit-content; margin-top: 20px;">Learn more</a>
+                </div>
+            </div>
+            <div class="product-card reveal stagger-2">
+                <div class="product-image">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg, #1a1a3e 0%, #2d1b69 100%);"></div>
+                </div>
+                <div class="product-overlay"></div>
+                <div class="product-content">
+                    <span class="product-badge badge-accent">Beta</span>
+                    <h3 class="product-title">Data Analytics Pro</h3>
+                    <p class="product-description">Transform raw data into actionable insights with advanced visualization tools.</p>
+                    <a href="{% url 'products' %}" class="btn btn-secondary" style="width: fit-content; margin-top: 20px;">Learn more</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+{% if testimonials %}
+<section class="section section-sm">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Testimonials</span>
+            <h2 class="section-title">Trusted by <span class="text-gradient">Industry Leaders</span></h2>
+        </div>
+        
+        <div class="features-grid">
+            {% for testimonial in testimonials %}
+            <div class="feature-card reveal stagger-{{ forloop.counter }}">
+                <div style="display: flex; gap: 4px; margin-bottom: 16px;">
+                    {% for i in "x"|rjust:testimonial.rating %}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff9500">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    {% endfor %}
+                </div>
+                <p class="feature-description" style="font-style: italic;">"{{ testimonial.quote|truncatewords:30 }}"</p>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                    {% if testimonial.photo %}
+                    <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                    {% endif %}
+                    <div>
+                        <p style="font-weight: 600; color: var(--text-primary);">{{ testimonial.name }}</p>
+                        <p style="font-size: 14px; color: var(--text-tertiary);">{{ testimonial.role }}{% if testimonial.company %}, {{ testimonial.company }}{% endif %}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Gallery Section -->
+<section class="section gallery">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Gallery</span>
+            <h2 class="section-title">Visual <span class="text-gradient">Excellence</span></h2>
+            <p class="section-subtitle">Explore our innovative solutions and cutting-edge technology through stunning visuals.</p>
+        </div>
+        
+        <div class="gallery-grid reveal">
+            <div class="gallery-item gallery-item-large reveal stagger-0">
+                <div class="gallery-image-wrapper">
+                    <img src="{% static 'images/img1.png' %}" alt="Technology Innovation" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <div class="gallery-content">
+                            <h3 class="gallery-title">Future Technology</h3>
+                            <p class="gallery-description">Innovative solutions for tomorrow</p>
+                            <button class="gallery-btn btn btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item reveal stagger-1">
+                <div class="gallery-image-wrapper">
+                    <img src="{% static 'images/img2.png' %}" alt="Digital Solutions" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <div class="gallery-content">
+                            <h3 class="gallery-title">Digital Solutions</h3>
+                            <p class="gallery-description">Transform your business</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item reveal stagger-2">
+                <div class="gallery-image-wrapper">
+                    <img src="{% static 'images/img3.png' %}" alt="Cloud Platform" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <div class="gallery-content">
+                            <h3 class="gallery-title">Cloud Platform</h3>
+                            <p class="gallery-description">Scalable infrastructure</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item gallery-item-wide reveal stagger-3">
+                <div class="gallery-image-wrapper">
+                    <img src="{% static 'images/img4.png' %}" alt="AI Integration" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <div class="gallery-content">
+                            <h3 class="gallery-title">AI Integration</h3>
+                            <p class="gallery-description">Intelligent automation for modern businesses</p>
+                            <button class="gallery-btn btn btn-secondary">Explore AI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reveal" style="text-align: center; margin-top: 48px;">
+            <a href="{% url 'products' %}" class="btn btn-outline-primary btn-large">View All Projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Ready to Transform Your Business?</h2>
+            <p class="cta-subtitle">Join thousands of companies already using Hevora to drive innovation and growth.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large btn-magnetic">Get Started</a>
+                <a href="{% url 'products' %}" class="btn btn-outline-white btn-large">View Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

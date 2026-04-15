@@ -1,0 +1,616 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Partner With Us - Hevora.tech{% endblock %}
+{% block meta_description %}Partner with Hevora to build, manage, and grow your business. We handle development, SEO, digital marketing, accounting, and operations while you focus on vision.{% endblock %}
+{% block meta_keywords %}business partnership, business incubator, business management, startup partner, business development, full service agency, business growth partner{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Partner page uses existing styles from main.css */
+
+.partner-content {
+    position: relative;
+    z-index: 10;
+    max-width: 750px;
+    padding: 0 48px;
+}
+
+.partner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.2), rgba(94, 92, 230, 0.1));
+    border: 1px solid rgba(0, 113, 227, 0.3);
+    border-radius: 100px;
+    font-size: 14px;
+    color: #0071e3;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.partner-title {
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 0%, #5e5ce6 50%, #0071e3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #fff; /* Fallback */
+}
+
+.partner-subtitle {
+    font-size: 20px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+/* What We Do Section */
+.full-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.service-pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 30px 24px;
+    transition: all 0.4s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-pillar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #0071e3, #5e5ce6);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.service-pillar:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 113, 227, 0.3);
+    box-shadow: 0 30px 80px rgba(0, 113, 227, 0.1);
+}
+
+.service-pillar:hover::before {
+    transform: scaleX(1);
+}
+
+.pillar-icon-large {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.2), rgba(94, 92, 230, 0.1));
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.pillar-icon-large svg {
+    width: 40px;
+    height: 40px;
+    color: #0071e3;
+}
+
+.pillar-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.pillar-description {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.pillar-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pillar-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.pillar-list li::before {
+    content: '✓';
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #0071e3, #5e5ce6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Partnership Model Section */
+.partnership-model {
+    background: var(--bg-secondary);
+}
+
+.model-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 60px 0;
+}
+
+.model-steps::before {
+    content: '';
+    position: absolute;
+    top: 100px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, #0071e3, #5e5ce6);
+    opacity: 0.3;
+}
+
+.model-step {
+    text-align: center;
+    width: 200px;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #0071e3, #5e5ce6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 24px;
+    box-shadow: 0 15px 50px rgba(0, 113, 227, 0.3);
+    position: relative;
+}
+
+/* Benefits Section */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.benefit-item {
+    background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+    border-color: #0071e3;
+    transform: translateY(-4px);
+}
+
+.benefit-icon-circle {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #0071e3, #5e5ce6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.benefit-icon-circle svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+}
+
+/* Testimonial Section */
+.testimonial-large {
+    background: var(--bg-card);
+    border-radius: 32px;
+    padding: 64px;
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.quote-mark {
+    font-size: 120px;
+    line-height: 1;
+    background: linear-gradient(135deg, #0071e3, #5e5ce6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #0071e3; /* Fallback */
+    margin-bottom: -40px;
+}
+
+/* CTA Section */
+.partner-cta {
+    background: linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.partner-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+}
+
+@media (max-width: 1024px) {
+    .partner-hero-full {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .partner-hero {
+        min-height: 60vh;
+    }
+    
+    .full-service-grid { 
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+    
+    .service-pillar {
+        padding: 24px 20px;
+    }
+    
+    .model-steps { flex-wrap: wrap; gap: 40px; }
+    .model-steps::before { display: none; }
+    .model-step { width: 100%; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonial-large { padding: 40px; }
+}
+
+@media (max-width: 768px) {
+    .partner-hero-full {
+        height: 50vh;
+        min-height: 350px;
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+        object-fit: contain;
+        object-position: center top;
+        background: #000;
+    }
+    
+    .partner-hero {
+        min-height: 50vh;
+        padding: 0;
+        background: #000;
+    }
+    
+    .full-service-grid {
+        gap: 16px;
+    }
+    
+    .service-pillar {
+        padding: 20px 16px;
+    }
+    
+    .pillar-icon-large {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 16px;
+    }
+    
+    .pillar-icon-large svg {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .pillar-title {
+        font-size: 20px;
+    }
+    
+    .benefits-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .partner-hero-full {
+        height: 45vh;
+        min-height: 300px;
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+        object-fit: contain;
+        object-position: center top;
+        background: #000;
+    }
+    
+    .partner-hero {
+        min-height: 45vh;
+        background: #000;
+    }
+    
+    .full-service-grid {
+        gap: 12px;
+    }
+    
+    .service-pillar {
+        padding: 16px 12px;
+    }
+    
+    .pillar-icon-large {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 12px;
+    }
+    
+    .pillar-icon-large svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .pillar-title {
+        font-size: 18px;
+    }
+    
+    .pillar-description {
+        font-size: 14px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="min-height: 45vh; padding: 120px 0 60px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+        <div class="hero-grid"></div>
+    </div>
+    
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Strategic Partnership</span>
+        </div>
+        
+        <h1 class="hero-title">
+            Partner With Us for <span class="text-gradient">Exponential Growth</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            Transform your business with our comprehensive partnership model. We provide cutting-edge 
+            digital marketing, engineering solutions, and complete business management to help you 
+            scale faster and achieve remarkable growth.
+        </p>
+        
+        <div class="hero-actions">
+            <a href="#services" class="btn btn-primary btn-magnetic">Explore Partnership</a>
+            <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Partnership Visual Section -->
+<section class="section" style="background: var(--bg-secondary); padding: 40px 0;">
+    <div class="container">
+        <div class="partnership-visual reveal">
+            <div class="partnership-image-container">
+                <img src="{% static 'images/partner.png' %}" alt="Partnership" class="partnership-image">
+                <div class="partnership-image-overlay"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partnership Services -->
+<section id="services" class="section" style="padding: 40px 0;">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Partnership Services</span>
+            <h2 class="section-title">Complete Business <span class="text-gradient">Solutions</span></h2>
+            <p class="section-subtitle">We handle everything from development to marketing so you can focus on growth.</p>
+        </div>
+        
+        <div class="full-service-grid">
+            <div class="service-pillar reveal">
+                <div class="pillar-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <h3 class="pillar-title">Build Your Product</h3>
+                <p class="pillar-description">Complete technical development from concept to launch. Web apps, mobile apps, and custom software solutions.</p>
+                <ul class="pillar-list">
+                    <li>Web & Mobile Development</li>
+                    <li>UI/UX Design</li>
+                    <li>API Development</li>
+                    <li>Cloud Infrastructure</li>
+                    <li>Quality Assurance</li>
+                </ul>
+            </div>
+            
+            <div class="service-pillar reveal stagger-1">
+                <div class="pillar-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M12 20V10"/><path d="M12 20L3 11l9-9 9 9-9 9z"/></svg>
+                </div>
+                <h3 class="pillar-title">Growth & Marketing</h3>
+                <p class="pillar-description">Drive customers and revenue with data-driven marketing strategies across all digital channels.</p>
+                <ul class="pillar-list">
+                    <li>SEO Optimization</li>
+                    <li>Digital Marketing</li>
+                    <li>Content Strategy</li>
+                    <li>Social Media Management</li>
+                    <li>PPC Advertising</li>
+                </ul>
+            </div>
+            
+            <div class="service-pillar reveal">
+                <div class="pillar-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                </div>
+                <h3 class="pillar-title">Business Operations</h3>
+                <p class="pillar-description">Streamlined operations management including CRM, customer support, and process automation.</p>
+                <ul class="pillar-list">
+                    <li>CRM Implementation</li>
+                    <li>Customer Support Setup</li>
+                    <li>Workflow Automation</li>
+                    <li>Team Management</li>
+                    <li>Process Optimization</li>
+                </ul>
+            </div>
+            
+            <div class="service-pillar reveal stagger-1">
+                <div class="pillar-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3 class="pillar-title">Finance & Accounts</h3>
+                <p class="pillar-description">Complete financial management from bookkeeping to strategic financial planning and reporting.</p>
+                <ul class="pillar-list">
+                    <li>Bookkeeping & Accounting</li>
+                    <li>Financial Reporting</li>
+                    <li>Budget Management</li>
+                    <li>Tax Compliance</li>
+                    <li>Revenue Optimization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partnership Model -->
+<section class="section partnership-model">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">How We Partner</span>
+            <h2 class="section-title">Simple <span class="text-gradient">Partnership Model</span></h2>
+            <p class="section-subtitle">A proven framework for building successful businesses together.</p>
+        </div>
+        
+        <div class="model-steps">
+            <div class="model-step reveal">
+                <div class="step-number">1</div>
+                <h3 style="font-size: 22px; margin-bottom: 12px;">Discovery</h3>
+                <p style="color: var(--text-secondary); font-size: 15px;">We understand your vision, goals, and market opportunity</p>
+            </div>
+            <div class="model-step reveal stagger-1">
+                <div class="step-number">2</div>
+                <h3 style="font-size: 22px; margin-bottom: 12px;">Strategy</h3>
+                <p style="color: var(--text-secondary); font-size: 15px;">We create a comprehensive business and technology roadmap</p>
+            </div>
+            <div class="model-step reveal stagger-2">
+                <div class="step-number">3</div>
+                <h3 style="font-size: 22px; margin-bottom: 12px;">Build & Launch</h3>
+                <p style="color: var(--text-secondary); font-size: 15px;">We develop, market, and launch your business</p>
+            </div>
+            <div class="model-step reveal stagger-3">
+                <div class="step-number">4</div>
+                <h3 style="font-size: 22px; margin-bottom: 12px;">Scale & Grow</h3>
+                <p style="color: var(--text-secondary); font-size: 15px;">We manage operations while you focus on strategy</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Why Partner</span>
+            <h2 class="section-title">Partnership <span class="text-gradient">Benefits</span></h2>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item reveal">
+                <div class="benefit-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <h4 style="font-size: 18px; margin-bottom: 8px;">Save Time</h4>
+                <p style="font-size: 14px; color: var(--text-secondary);">Focus on vision while we handle execution</p>
+            </div>
+            <div class="benefit-item reveal stagger-1">
+                <div class="benefit-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <h4 style="font-size: 18px; margin-bottom: 8px;">Reduce Costs</h4>
+                <p style="font-size: 14px; color: var(--text-secondary);">No need to hire separate teams</p>
+            </div>
+            <div class="benefit-item reveal stagger-2">
+                <div class="benefit-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                <h4 style="font-size: 18px; margin-bottom: 8px;">Expert Team</h4>
+                <p style="font-size: 14px; color: var(--text-secondary);">Access to specialists across all domains</p>
+            </div>
+            <div class="benefit-item reveal">
+                <div class="benefit-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+                <h4 style="font-size: 18px; margin-bottom: 8px;">Full Stack</h4>
+                <p style="font-size: 14px; color: var(--text-secondary);">Everything under one roof</p>
+            </div>
+            <div class="benefit-item reveal stagger-1">
+                <div class="benefit-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg></div>
+                <h4 style="font-size: 18px; margin-bottom: 8px;">Scalable</h4>
+                <p style="font-size: 14px; color: var(--text-secondary);">Grow without operational headaches</p>
+            </div>
+            <div class="benefit-item reveal stagger-2">
+                <div class="benefit-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                <h4 style="font-size: 18px; margin-bottom: 8px;">Proven Results</h4>
+                <p style="font-size: 14px; color: var(--text-secondary);">Track record of successful partnerships</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonial -->
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="testimonial-large reveal">
+            <div class="quote-mark">"</div>
+            <p style="font-size: 28px; line-height: 1.5; margin-bottom: 32px; font-style: italic;">
+                Partnering with Hevora was the best decision for our startup. They built our entire platform, 
+                manage our marketing, handle our books, and run customer support. We went from idea to 
+                profitability in 8 months without hiring a single employee.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #0071e3, #5e5ce6); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 24px;">MR</div>
+                <div style="text-align: left;">
+                    <p style="font-weight: 600; font-size: 18px;">Michael Roberts</p>
+                    <p style="color: var(--text-secondary);">Founder, TechStart Inc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section partner-cta">
+    <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto; position: relative; z-index: 10;" class="reveal">
+            <h2 style="font-size: 52px; color: white; margin-bottom: 20px;">Ready to Build Together?</h2>
+            <p style="font-size: 20px; color: rgba(255,255,255,0.9); margin-bottom: 40px; line-height: 1.6;">
+                Let's discuss your vision and how we can turn it into a thriving business. 
+                Schedule a free strategy session today.
+            </p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="{% url 'contact' %}" class="btn btn-white btn-large">Schedule Strategy Call</a>
+                <a href="{% url 'services' %}" class="btn btn-outline-white btn-large" style="border-color: rgba(255,255,255,0.5); color: white;">Explore Services</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

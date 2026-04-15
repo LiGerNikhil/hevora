@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block meta_description %}Learn about Hevora's mission to transform the future of technology and meet our world-class team.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 50vh; padding: 120px 0 60px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">About Us</span>
+        <h1 class="hero-title reveal stagger-1">
+            Pioneering the <span class="text-gradient">Future</span>
+        </h1>
+        <p class="hero-subtitle reveal stagger-2">
+            We're on a mission to democratize advanced technology and empower businesses worldwide.
+        </p>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="section" style="padding: 60px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;">
+            <div class="reveal">
+                <span class="section-label">Our Mission</span>
+                <h2 style="font-size: 36px; margin: 16px 0;">Technology for <span class="text-gradient">Everyone</span></h2>
+                <p style="margin-bottom: 16px;">Founded in 2020, Hevora emerged from a simple belief: that the most powerful technology should be accessible to all, not just the tech giants.</p>
+                <p>We've grown from a small startup to a global company serving thousands of enterprises, but our core mission remains unchanged. We're here to democratize AI, cloud computing, and data analytics.</p>
+            </div>
+            <div class="reveal-right">
+                <div style="background: var(--gradient-primary); border-radius: 20px; padding: 30px; position: relative; overflow: hidden;">
+                    <div style="position: relative; z-index: 1;">
+                        {% if stats %}
+                        {% for stat in stats|slice:":3" %}
+                        <div style="margin-bottom: 24px;">
+                            <div style="font-size: 36px; font-weight: 700; color: white;">{{ stat.prefix }}{{ stat.value }}{{ stat.suffix }}</div>
+                            <div style="color: rgba(255,255,255,0.8); font-size: 14px;">{{ stat.label }}</div>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div style="margin-bottom: 24px;">
+                            <div style="font-size: 36px; font-weight: 700; color: white;">500+</div>
+                            <div style="color: rgba(255,255,255,0.8); font-size: 14px;">Enterprise Clients</div>
+                        </div>
+                        <div style="margin-bottom: 24px;">
+                            <div style="font-size: 36px; font-weight: 700; color: white;">50+</div>
+                            <div style="color: rgba(255,255,255,0.8); font-size: 14px;">Countries Served</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 36px; font-weight: 700; color: white;">99.99%</div>
+                            <div style="color: rgba(255,255,255,0.8); font-size: 14px;">Uptime Guaranteed</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="section features" style="padding: 40px 0;">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Our Values</span>
+            <h2 class="section-title">What Drives <span class="text-gradient">Us</span></h2>
+        </div>
+        
+        <div class="features-grid" style="grid-template-columns: repeat(2, 1fr); gap: 20px;">
+            <div class="feature-card card-3d reveal">
+                <h3 class="feature-title">Innovation First</h3>
+                <p class="feature-description">We push boundaries and challenge conventions to create technology that changes the game.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-1">
+                <h3 class="feature-title">Customer Obsessed</h3>
+                <p class="feature-description">Every decision we make starts with our customers' success in mind.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-2">
+                <h3 class="feature-title">Security Always</h3>
+                <p class="feature-description">Security isn't an afterthought—it's woven into everything we build.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-3">
+                <h3 class="feature-title">Global Impact</h3>
+                <p class="feature-description">We build solutions that scale globally while respecting local needs.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-4">
+                <h3 class="feature-title">Transparency</h3>
+                <p class="feature-description">We believe in open communication with our team, customers, and community.</p>
+            </div>
+            <div class="feature-card card-3d reveal stagger-5">
+                <h3 class="feature-title">Sustainability</h3>
+                <p class="feature-description">We're committed to building a greener future through efficient technology.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+{% if team_members %}
+<section class="section" style="padding: 40px 0;">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Our Team</span>
+            <h2 class="section-title">Meet the <span class="text-gradient">Minds</span></h2>
+            <p class="section-subtitle">World-class engineers, designers, and innovators building the future.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+            {% for member in team_members %}
+            <div class="reveal {% if forloop.counter > 1 %}stagger-{{ forloop.counter|add:"-1" }}{% endif %}" style="text-align: center;">
+                <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin: 0 auto 16px; background: var(--bg-card);">
+                    {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--text-quaternary);">
+                        {{ member.name|first }}
+                    </div>
+                    {% endif %}
+                </div>
+                <h3 style="font-size: 18px; margin-bottom: 2px;">{{ member.name }}</h3>
+                <p style="color: var(--primary); font-size: 12px; margin-bottom: 8px;">{{ member.role }}</p>
+                <p style="font-size: 12px; color: var(--text-secondary);">{{ member.bio|truncatewords:15 }}</p>
+                <div style="display: flex; gap: 8px; justify-content: center; margin-top: 12px;">
+                    {% if member.linkedin %}
+                    <a href="{{ member.linkedin }}" class="social-link" style="width: 30px; height: 30px;" target="_blank">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                    {% if member.twitter %}
+                    <a href="{{ member.twitter }}" class="social-link" style="width: 30px; height: 30px;" target="_blank">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                    {% if member.github %}
+                    <a href="{{ member.github }}" class="social-link" style="width: 30px; height: 30px;" target="_blank">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Careers CTA -->
+<section class="section cta" style="padding: 40px 0;">
+    <div class="container">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Join Our Team</h2>
+            <p class="cta-subtitle">We're always looking for exceptional talent to help us build the future.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-white">View Open Positions</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-white">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

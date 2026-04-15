@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cross-Platform Development - Hevora.tech{% endblock %}
+{% block meta_description %}React Native cross-platform app development. Native performance on iOS and Android with JavaScript. Fast development, hot reload, and huge ecosystem.{% endblock %}
+
+{% block extra_css %}
+<style>
+.rn-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+}
+
+.rn-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(67, 56, 202, 0.15) 0%, transparent 50%);
+}
+
+.rn-logo {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    opacity: 0.3;
+    animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.eco-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.eco-item:hover {
+    border-color: #6366f1;
+    transform: translateY(-4px);
+}
+
+.eco-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.eco-icon svg {
+    width: 24px;
+    height: 24px;
+    color: white;
+}
+
+.performance-demo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+}
+
+.perf-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+}
+
+.perf-value {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 1024px) {
+    .rn-logo { display: none; }
+    .ecosystem-grid { grid-template-columns: repeat(2, 1fr); }
+    .performance-demo { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .ecosystem-grid { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="rn-hero">
+    <div class="rn-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="45" stroke="#6366f1" stroke-width="2" fill="none"/>
+            <ellipse cx="50" cy="50" rx="20" ry="45" stroke="#6366f1" stroke-width="2" fill="none"/>
+            <ellipse cx="50" cy="50" rx="45" ry="20" stroke="#6366f1" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+    
+    <div class="service-content">
+        <span class="seo-tag reveal" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3); color: #6366f1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+            JavaScript Everywhere
+        </span>
+        <h1 class="service-title reveal stagger-1" style="background: linear-gradient(135deg, #fff 0%, #6366f1 100%); -webkit-background-clip: text;">Cross-Platform</h1>
+        <p class="service-description reveal stagger-2">
+            React Native brings the power of React to mobile. Build native apps for iOS and Android 
+            using JavaScript, with direct access to native APIs and a massive ecosystem of libraries.
+        </p>
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large" style="background: linear-gradient(135deg, #6366f1, #4338ca); border: none;">Build with React Native</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Ecosystem</span>
+            <h2 class="section-title">Massive <span style="background: linear-gradient(135deg, #6366f1, #4338ca); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Library Support</span></h2>
+        </div>
+        
+        <div class="ecosystem-grid">
+            <div class="eco-item reveal">
+                <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                <span style="font-weight: 600;">Expo</span>
+            </div>
+            <div class="eco-item reveal stagger-1">
+                <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <span style="font-weight: 600;">Native Modules</span>
+            </div>
+            <div class="eco-item reveal stagger-2">
+                <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div>
+                <span style="font-weight: 600;">Navigation</span>
+            </div>
+            <div class="eco-item reveal stagger-3">
+                <div class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+                <span style="font-weight: 600;">Animations</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Performance</span>
+            <h2 class="section-title">Native <span style="background: linear-gradient(135deg, #6366f1, #4338ca); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Performance</span></h2>
+        </div>
+        
+        <div class="performance-demo reveal">
+            <div class="perf-card">
+                <div class="perf-value">60fps</div>
+                <p style="color: var(--text-secondary);">Consistent frame rates</p>
+            </div>
+            <div class="perf-card">
+                <div class="perf-value">Native</div>
+                <p style="color: var(--text-secondary);">Direct API access</p>
+            </div>
+            <div class="perf-card">
+                <div class="perf-value">90%</div>
+                <p style="color: var(--text-secondary);">Code sharing across platforms</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 20px;">Go Cross-Platform</h2>
+            <a href="{% url 'contact' %}" class="btn btn-white btn-large">Start Building</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

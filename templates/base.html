@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>{% block title %}Hevora.tech{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Hevora.tech - Pioneering the future of technology with innovative AI solutions, cloud platforms, and enterprise software. We deliver digital marketing, SEO, IVR solutions, web & app development, CRM, Flutter & cross-platform applications.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}digital marketing, SEO optimization, IVR solutions, web development, app development, CRM development, Flutter applications, cross-platform apps, AI solutions, cloud services, enterprise software{% endblock %}">
+    <meta name="author" content="Hevora Technologies">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    
+    <!-- Language Alternates (for future i18n) -->
+    <link rel="alternate" hreflang="en" href="{{ request.build_absolute_uri }}">
+    <link rel="alternate" hreflang="x-default" href="{{ request.build_absolute_uri }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:title" content="{% block og_title %}{{ title|default:'Hevora.tech - Future Technology Solutions' }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ meta_description|default:'Pioneering the future of technology with innovative AI solutions, cloud platforms, and enterprise software.' }}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{% static 'images/og-image.jpg' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Hevora.tech">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ request.build_absolute_uri }}">
+    <meta property="twitter:title" content="{% block twitter_title %}{{ title|default:'Hevora.tech - Future Technology Solutions' }}{% endblock %}">
+    <meta property="twitter:description" content="{% block twitter_description %}{{ meta_description|default:'Pioneering the future of technology with innovative AI solutions, cloud platforms, and enterprise software.' }}{% endblock %}">
+    <meta property="twitter:image" content="{% block twitter_image %}{% static 'images/twitter-card.jpg' %}{% endblock %}">
+    <meta name="twitter:site" content="@hevoratech">
+    <meta name="twitter:creator" content="@hevoratech">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
+    <meta name="theme-color" content="#0071e3">
+    <meta name="msapplication-TileColor" content="#0071e3">
+    
+    <!-- Preconnect and DNS Prefetch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="{% static 'css/main.css' %}" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style">
+    
+    <!-- Stylesheets -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    
+    <!-- Structured Data / JSON-LD -->
+    {% block structured_data %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Hevora Technologies",
+        "alternateName": "Hevora.tech",
+        "url": "https://hevora.tech",
+        "logo": "https://hevora.tech{% static 'images/logo.png' %}",
+        "description": "Pioneering the future of technology with innovative AI solutions, cloud platforms, and enterprise software.",
+        "sameAs": [
+            "https://twitter.com/hevoratech",
+            "https://linkedin.com/company/hevoratech",
+            "https://github.com/hevoratech"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+1-800-438-6721",
+            "contactType": "sales",
+            "availableLanguage": ["English"],
+            "areaServed": "Worldwide"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "350 Innovation Drive",
+            "addressLocality": "San Francisco",
+            "addressRegion": "CA",
+            "postalCode": "94105",
+            "addressCountry": "US"
+        }
+    }
+    </script>
+    {% endblock %}
+    
+    <!-- Additional SEO Meta -->
+    <meta name="application-name" content="Hevora.tech">
+    <meta name="apple-mobile-web-app-title" content="Hevora">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'components/navbar.html' %}
+    
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'components/footer.html' %}
+    
+    <script src="{% static 'js/animations.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

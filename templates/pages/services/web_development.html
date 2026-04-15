@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Web Development Services - Hevora.tech{% endblock %}
+{% block meta_description %}Custom web development services using React, Django, Node.js. Enterprise web applications, e-commerce, SaaS platforms, and progressive web apps.{% endblock %}
+{% block meta_keywords %}web development, React, Django, Node.js, web applications, e-commerce development, SaaS, PWA, full stack development{% endblock %}
+
+{% block extra_css %}
+<style>
+.web-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0c0c1d 0%, #16162a 50%, #1e1e3f 100%);
+}
+
+.web-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+}
+
+.code-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    opacity: 0.4;
+    color: #6366f1;
+}
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+}
+
+.tech-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tech-item:hover {
+    border-color: #6366f1;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
+}
+
+.tech-logo {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.1));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #6366f1;
+    font-size: 12px;
+}
+
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.service-item {
+    display: flex;
+    gap: 20px;
+    padding: 28px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s ease;
+}
+
+.service-item:hover {
+    border-color: #6366f1;
+    transform: translateX(8px);
+}
+
+.service-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.service-icon svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+}
+
+.process-flow {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 40px 0;
+}
+
+.process-flow::before {
+    content: '';
+    position: absolute;
+    top: 80px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+.process-step-flow {
+    text-align: center;
+    width: 150px;
+    position: relative;
+    z-index: 2;
+}
+
+.process-step-number {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 16px;
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+}
+
+@media (max-width: 1024px) {
+    .tech-stack-grid { grid-template-columns: repeat(4, 1fr); }
+    .services-list { grid-template-columns: 1fr; }
+    .code-visual { display: none; }
+    .process-flow { flex-wrap: wrap; gap: 32px; }
+    .process-flow::before { display: none; }
+}
+
+@media (max-width: 768px) {
+    .tech-stack-grid { grid-template-columns: repeat(3, 1fr); }
+    .process-step-flow { width: 100%; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="web-hero">
+    <div class="code-visual">
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;Hevora.dev&lt;/title&gt;
+  &lt;style&gt;
+    .hero {
+      display: flex;
+      transform: scale(1.1);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="success"&gt;
+    Code. Deploy. Scale.
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+    
+    <div class="service-content">
+        <span class="seo-tag reveal" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3); color: #6366f1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Full-Stack Excellence
+        </span>
+        <h1 class="service-title reveal stagger-1" style="background: linear-gradient(135deg, #fff 0%, #6366f1 100%); -webkit-background-clip: text;">Web Development</h1>
+        <p class="service-description reveal stagger-2">
+            From sleek marketing sites to complex enterprise applications. We build fast, secure, 
+            and scalable web solutions using cutting-edge technologies that drive business growth.
+        </p>
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none;">Start Your Project</a>
+            <a href="#portfolio" class="btn btn-secondary btn-large">View Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Technologies</span>
+            <h2 class="section-title">Modern <span style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Tech Stack</span></h2>
+            <p class="section-subtitle">Battle-tested technologies for enterprise-grade applications.</p>
+        </div>
+        
+        <div class="tech-stack-grid">
+            <div class="tech-item reveal"><div class="tech-logo">React</div><span style="font-size: 13px;">Frontend</span></div>
+            <div class="tech-item reveal stagger-1"><div class="tech-logo">Django</div><span style="font-size: 13px;">Backend</span></div>
+            <div class="tech-item reveal stagger-2"><div class="tech-logo">Node</div><span style="font-size: 13px;">Runtime</span></div>
+            <div class="tech-item reveal stagger-3"><div class="tech-logo">Next.js</div><span style="font-size: 13px;">Framework</span></div>
+            <div class="tech-item reveal"><div class="tech-logo">Postgre</div><span style="font-size: 13px;">Database</span></div>
+            <div class="tech-item reveal stagger-1"><div class="tech-logo">AWS</div><span style="font-size: 13px;">Cloud</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Services</span>
+            <h2 class="section-title">What We <span style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Build</span></h2>
+        </div>
+        
+        <div class="services-list">
+            <div class="service-item reveal">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">Enterprise Web Apps</h3>
+                    <p style="color: var(--text-secondary);">Scalable internal tools, CRMs, ERPs, and business process automation platforms.</p>
+                </div>
+            </div>
+            <div class="service-item reveal stagger-1">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">E-commerce Platforms</h3>
+                    <p style="color: var(--text-secondary);">Custom storefronts with payment integration, inventory management, and analytics.</p>
+                </div>
+            </div>
+            <div class="service-item reveal">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">SaaS Products</h3>
+                    <p style="color: var(--text-secondary);">Multi-tenant applications with subscription billing, user management, and APIs.</p>
+                </div>
+            </div>
+            <div class="service-item reveal stagger-1">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px;">API Development</h3>
+                    <p style="color: var(--text-secondary);">RESTful and GraphQL APIs with documentation, rate limiting, and versioning.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Process</span>
+            <h2 class="section-title">How We <span style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Work</span></h2>
+        </div>
+        
+        <div class="process-flow">
+            <div class="process-step-flow reveal">
+                <div class="process-step-number">1</div>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Discovery</h4>
+                <p style="font-size: 13px; color: var(--text-secondary);">Requirements, goals, tech stack selection</p>
+            </div>
+            <div class="process-step-flow reveal stagger-1">
+                <div class="process-step-number">2</div>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Design</h4>
+                <p style="font-size: 13px; color: var(--text-secondary);">Wireframes, UI/UX, prototypes</p>
+            </div>
+            <div class="process-step-flow reveal stagger-2">
+                <div class="process-step-number">3</div>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Develop</h4>
+                <p style="font-size: 13px; color: var(--text-secondary);">Agile sprints, CI/CD, code reviews</p>
+            </div>
+            <div class="process-step-flow reveal stagger-3">
+                <div class="process-step-number">4</div>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Deploy</h4>
+                <p style="font-size: 13px; color: var(--text-secondary);">Cloud setup, monitoring, optimization</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 20px;">Let's Build Something Amazing</h2>
+            <p style="font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 40px;">Free consultation and project estimate. No commitment required.</p>
+            <a href="{% url 'contact' %}" class="btn btn-white btn-large">Discuss Your Project</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

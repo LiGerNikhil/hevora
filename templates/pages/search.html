@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 40vh; padding: 140px 0 60px;">
+    <div class="hero-bg">
+        <div class="hero-glow"></div>
+    </div>
+    
+    <div class="hero-content">
+        <span class="section-label reveal">Search</span>
+        <h1 class="hero-title reveal stagger-1" style="font-size: clamp(36px, 5vw, 64px);">
+            {% if query %}Results for "{{ query }}"{% else %}Search{% endif %}
+        </h1>
+        
+        <form action="{% url 'search' %}" method="get" class="reveal stagger-2" style="max-width: 600px; margin: 40px auto 0;">
+            <div style="display: flex; gap: 12px;">
+                <input type="text" name="q" value="{{ query }}" placeholder="Search products, features..." 
+                       style="flex: 1; padding: 16px 24px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; color: var(--text-primary); font-size: 16px;"
+                       onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border-subtle)'">
+                <button type="submit" class="btn btn-primary" style="padding: 16px 32px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Search Results -->
+<section class="section features" style="padding-top: 40px;">
+    <div class="container">
+        {% if query %}
+            {% if total_results > 0 %}
+                <p class="reveal" style="text-align: center; color: var(--text-secondary); margin-bottom: 48px;">
+                    Found {{ total_results }} result{{ total_results|pluralize }} for "{{ query }}"
+                </p>
+                
+                {% if results.products %}
+                <div class="reveal" style="margin-bottom: 64px;">
+                    <h2 style="font-size: 24px; margin-bottom: 24px;">Products ({{ results.products|length }})</h2>
+                    <div class="features-grid">
+                        {% for product in results.products %}
+                        <div class="feature-card" style="text-align: left;">
+                            <h3 class="feature-title">{{ product.name }}</h3>
+                            <p class="feature-description">{{ product.description|truncatewords:20 }}</p>
+                            <a href="{% url 'product_detail' product.slug %}" class="nav-link" style="margin-top: 16px; display: inline-block;">Learn more &rarr;</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if results.features %}
+                <div class="reveal">
+                    <h2 style="font-size: 24px; margin-bottom: 24px;">Features ({{ results.features|length }})</h2>
+                    <div class="features-grid">
+                        {% for feature in results.features %}
+                        <div class="feature-card">
+                            <h3 class="feature-title">{{ feature.title }}</h3>
+                            <p class="feature-description">{{ feature.description|truncatewords:20 }}</p>
+                            {% if feature.product %}
+                            <a href="{% url 'product_detail' feature.product.slug %}" class="nav-link" style="margin-top: 16px; display: inline-block;">View product &rarr;</a>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            {% else %}
+                <div class="reveal" style="text-align: center; max-width: 500px; margin: 0 auto;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 12px;">No results found</h3>
+                    <p style="color: var(--text-secondary);">We couldn't find any matches for "{{ query }}". Try searching with different keywords or browse our products.</p>
+                    <div style="margin-top: 32px;">
+                        <a href="{% url 'products' %}" class="btn btn-primary">Browse Products</a>
+                    </div>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h3 style="margin-bottom: 16px;">What are you looking for?</h3>
+                <p style="color: var(--text-secondary);">Search our products, features, and documentation to find exactly what you need.</p>
+                <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+                    <a href="{% url 'products' %}" class="btn btn-secondary">All Products</a>
+                    <a href="{% url 'features' %}" class="btn btn-secondary">Features</a>
+                    <a href="{% url 'faq' %}" class="btn btn-secondary">FAQ</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}IVR Solutions - Hevora.tech{% endblock %}
+{% block meta_description %}Intelligent Voice Response systems for seamless customer interactions. AI-powered call routing, automated attendants, and voice analytics.{% endblock %}
+
+{% block extra_css %}
+<style>
+.ivr-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+}
+
+.ivr-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+}
+
+.sound-waves {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.6;
+}
+
+.wave-bar {
+    width: 8px;
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    border-radius: 4px;
+    animation: wave 1.2s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(1) { height: 40px; animation-delay: 0s; }
+.wave-bar:nth-child(2) { height: 80px; animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { height: 120px; animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { height: 160px; animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { height: 100px; animation-delay: 0.4s; }
+.wave-bar:nth-child(6) { height: 60px; animation-delay: 0.5s; }
+.wave-bar:nth-child(7) { height: 140px; animation-delay: 0.6s; }
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+}
+
+.ivr-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.ivr-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.ivr-card:hover {
+    border-color: #6366f1;
+    transform: translateY(-8px);
+}
+
+.ivr-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.ivr-icon svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.call-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 40px;
+    background: var(--bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--border-subtle);
+}
+
+.flow-step {
+    width: 120px;
+    padding: 20px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+}
+
+.flow-arrow {
+    font-size: 24px;
+    color: #6366f1;
+}
+
+@media (max-width: 1024px) {
+    .ivr-features { grid-template-columns: repeat(2, 1fr); }
+    .sound-waves { display: none; }
+}
+
+@media (max-width: 768px) {
+    .ivr-features { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="ivr-hero">
+    <div class="sound-waves">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+    </div>
+    
+    <div class="service-content">
+        <span class="seo-tag reveal" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3); color: #6366f1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            AI-Powered Voice
+        </span>
+        <h1 class="service-title reveal stagger-1" style="background: linear-gradient(135deg, #fff 0%, #6366f1 100%); -webkit-background-clip: text;">IVR Solutions</h1>
+        <p class="service-description reveal stagger-2">
+            Transform customer calls into seamless experiences. Our intelligent voice response 
+            systems route calls, answer questions, and integrate with your CRM - 24/7.
+        </p>
+        <div class="hero-actions reveal stagger-3">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none;">Request Demo</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Intelligent <span style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Voice Platform</span></h2>
+        </div>
+        
+        <div class="ivr-features">
+            <div class="ivr-card reveal">
+                <div class="ivr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Smart Routing</h3>
+                <p style="font-size: 13px; color: var(--text-secondary);">AI-powered call distribution</p>
+            </div>
+            <div class="ivr-card reveal stagger-1">
+                <div class="ivr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Voice Recognition</h3>
+                <p style="font-size: 13px; color: var(--text-secondary);">Natural language processing</p>
+            </div>
+            <div class="ivr-card reveal stagger-2">
+                <div class="ivr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Appointment Booking</h3>
+                <p style="font-size: 13px; color: var(--text-secondary);">Automated scheduling</p>
+            </div>
+            <div class="ivr-card reveal stagger-3">
+                <div class="ivr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">SMS Integration</h3>
+                <p style="font-size: 13px; color: var(--text-secondary);">Follow-up text messaging</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">How It Works</span>
+            <h2 class="section-title">Call <span style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Flow</span></h2>
+        </div>
+        
+        <div class="call-flow reveal">
+            <div class="flow-step">Incoming Call</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">AI Analysis</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Smart Route</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Resolution</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 20px;">Upgrade Your Phone System</h2>
+            <a href="{% url 'contact' %}" class="btn btn-white btn-large">Get Started</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
